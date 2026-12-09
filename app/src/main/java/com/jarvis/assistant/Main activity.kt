@@ -30,6 +30,11 @@ class MainActivity : AppCompatActivity() {
     private var speechRecognizer: SpeechRecognizer? = null
     private var imageCapture: ImageCapture? = null
     private var lastPhotoUri: Uri? = null
+    kotlin var isListening by mutableStateOf(false)
+
+// When voice recognition starts isListening = true
+
+// When voice recognition
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
