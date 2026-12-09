@@ -209,12 +209,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sendPhoto() {
-        val uri = lastPhotoUri ?: run {
-            binding.tvStatus.text = "No photo captured yet to send."
-            return
+        if(lastphoto=null){binding.tvStatus.text=no photo captured yet
         }
-
-        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+         return
+         {
             type = "image/jpeg"
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
