@@ -9,7 +9,7 @@
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
-
+       <service android:name=".assistant.VoiceRe cognitionService" android:exported="false" />
     <application
         android:allowBackup="true"
         android:label="Jarvis"
