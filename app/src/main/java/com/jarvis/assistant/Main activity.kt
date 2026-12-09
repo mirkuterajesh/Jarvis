@@ -209,9 +209,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sendPhoto() {
-        if(lastphoto=null){binding.tvStatus.text=no photo captured yet
+        if(lastphotoUri==null){binding.tvStatus.text=no photo captured yet
         }
-         return
+        {return}
          {
             type = "image/jpeg"
             putExtra(Intent.EXTRA_STREAM, uri)
