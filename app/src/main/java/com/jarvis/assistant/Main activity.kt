@@ -1,4 +1,5 @@
 package com.jarvis.assistant
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -33,8 +34,7 @@ class MainActivity : AppCompatActivity() {
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { grants ->
-        val allGranted = grants.values.all { it }
-        if (allGranted) {
+        if (grants.values.all { it }) {
             startCamera()
             startListening()
         } else {
@@ -81,6 +81,7 @@ class MainActivity : AppCompatActivity() {
         val missing = needed.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
+
         if (missing.isEmpty()) {
             onReady()
         } else {
@@ -209,10 +210,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sendPhoto() {
-        if(lastphotoUri==null){binding.tvStatus.text=no photo captured yet
+        val uri = lastPhotoUri
+        if (uri == null) {
+            binding.tvStatus.text = "No photo captured yet"
+            return
         }
-        {return}
-         {
+
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "image/jpeg"
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -225,4 +229,3 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 }
-
